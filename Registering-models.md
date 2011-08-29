@@ -45,9 +45,9 @@ watson.register(YourModel, store=("publication_date", "thumbnail"))
 You can then access these additional fields in your search results as follows:
 
 ```python
-for entry in watson.search("Search terms"):
-    print entry.meta["publication_date"]
-    print entry.meta["thumbnail"]
+for result in watson.search("Search terms"):
+    print result.meta["publication_date"]
+    print result["thumbnail"]
 ```
 
 It's also possible to specify model methods in the list of stored fields. These will be executed and the results stored whenever a registered model is created or updated.
@@ -67,7 +67,7 @@ class YourSearchAdaptor(watson.SearchAdaptor):
         """
         Returns the title of this search result. This is given high priority in search result ranking.
         
-        You can access the title of the search entry as `entry.title` in your search results.
+        You can access the title of the search result as `result.title` in your search results.
         
         The default implementation returns `unicode(obj)`.
         """
@@ -77,8 +77,8 @@ class YourSearchAdaptor(watson.SearchAdaptor):
         """
         Returns the description of this search result. This is given medium priority in search result ranking.
         
-        You can access the description of the search entry as `entry.description` in your search results. Since
-        this should contains a short description of the search entry, it's excellent for providing a summary
+        You can access the description of the search result as `result.description` in your search results. Since
+        this should contains a short description of the search result, it's excellent for providing a summary
         in your search results.
         
         The default implementation returns `u""`.
@@ -89,7 +89,7 @@ class YourSearchAdaptor(watson.SearchAdaptor):
         """
         Returns the content of this search result. This is given low priority in search result ranking.
         
-        You can access the content of the search entry as `entry.content` in your search results, although
+        You can access the content of the search result as `result.content` in your search results, although
         this field generally contains a big mess of search data so is less suitable for frontend display.
         
         The default implementation returns all the registered fields in your model joined together.

@@ -42,8 +42,8 @@ You can search for any registered models using the `watson.search` method:
 ```python
 search_results = watson.search("Your search text")
 
-for entry in search_results:
-    print entry.title, entry.url
+for result in search_results:
+    print result.title, result.url
 ```
 
 For more information about searching for models with django-watson, please visit the [searching models wiki page].
