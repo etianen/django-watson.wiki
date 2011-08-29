@@ -1,0 +1,107 @@
+Registering models with django-watson
+=====================================
+
+In order for your models to appear in django-watson's search results, you first have to register them. The simplest way to
+do this is:
+
+```python
+import watson
+
+watson.register(YourModel)
+```
+
+This will tell django-watson to index all `CharField`s and `TextField`s in your model. You can also provide `fields` and `exclude` parameters to control exactly which fields are indexed.
+
+```python
+watson.register(YourModel, fields=("field1", "field2",))
+watson.register(YourModel, exclude=("field1", "field2",))
+```
+
+Only displaying 'live' search results
+-------------------------------------
+
+It's quite common to have some model instances in your database that shouldn't appear in search results, yet still exist in your database. For example, a blog post that is scheduled to be published next week.
+
+You can specify a subset of model instances to appear in search results by registering a filtered queryset of models instead of the model itself. For example:
+
+```python
+watson.register(YourModel.objects.filter(is_published=True))
+```
+
+The above code will ensure that no models where `is_published == False` will appear in your search results.
+
+**Note:** This can slow down your search results a little, depending on the database, but it's probably not worth worrying about.
+
+
+Including additional fields in the search results
+-------------------------------------------------
+
+To allow you to provide nicer search results for your users, it's sometimes a good idea to include additional information in the results. You can specify additional fields to be stored in django-watson using the `store` parameter:
+
+```python
+watson.register(YourModel, store=("publication_date", "thumbnail"))
+```
+
+You can then access these additional fields in your search results as follows:
+
+```python
+for entry in watson.search("Search terms"):
+    print entry.meta["publication_date"]
+    print entry.meta["thumbnail"]
+```
+
+It's also possible to specify model methods in the list of stored fields. These will be executed and the results stored whenever a registered model is created or updated.
+
+
+Tweaking search weighting
+-------------------------
+
+By default, django-watson will place extra weighting in search results on the `__unicode__` representation of the model, and treat all other indexed model fields as equal.
+
+You can control the weighting of fields in your model by registering a your model with a subclass of `SearchAdaptor`:
+
+```python
+class YourSearchAdaptor(watson.SearchAdaptor):
+
+    def get_title(self, obj):
+        """
+        Returns the title of this search result. This is given high priority in search result ranking.
+        
+        You can access the title of the search entry as `entry.title` in your search results.
+        
+        The default implementation returns `unicode(obj)`.
+        """
+        return obj.title
+        
+    def get_description(self, obj):
+        """
+        Returns the description of this search result. This is given medium priority in search result ranking.
+        
+        You can access the description of the search entry as `entry.description` in your search results. Since
+        this should contains a short description of the search entry, it's excellent for providing a summary
+        in your search results.
+        
+        The default implementation returns `u""`.
+        """
+        return obj.description
+        
+    def get_content(self, obj):
+        """
+        Returns the content of this search result. This is given low priority in search result ranking.
+        
+        You can access the content of the search entry as `entry.content` in your search results, although
+        this field generally contains a big mess of search data so is less suitable for frontend display.
+        
+        The default implementation returns all the registered fields in your model joined together.
+        """
+        
+watson.register(YourModel, YourSearchAdaptor)
+```
+
+
+Manually updating the search indexes
+------------------------------------
+
+Whenever you add a new model to django-watson, or make a change to the way a model is registered, you need to re-run the `manage.py buildwatson` command. This will ensure that your search indexes are up to date.
+
+django-watson normally takes care of updating the search indexes automatically, so you only need to worry about running this command when you update your model registration code.
