@@ -11,7 +11,7 @@ django-watson takes advantage of PostgreSQL's built-in full text indexes to prov
 
 **Speed:** Excellent
 
-**Ranking:** Supported (with extra weighting for result titles)
+**Ranking:** Supported (with extra weighting for model titles)
 
 
 MySQL
@@ -27,7 +27,7 @@ django-watson uses MySQL's full text indexes on a MyISAM table to provide good s
 SQLite3, and the rest
 ---------------------
 
-django-watson works with other database backends, but uses simple regular expressions to perform the searches. As such, it's only really good for testing, and won't hold up to serious production use:
+django-watson works with other database backends, but uses simple regular expressions to perform the searches. As such, it's only really good for development on these backends, and won't hold up to serious production use:
 
 **Speed:** Poor
 
