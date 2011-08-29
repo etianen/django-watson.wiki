@@ -18,7 +18,7 @@ If you're using [south][] in your project, then it's even easier! Just follow st
 Registering models with django-watson
 -------------------------------------
 
-If you want to use django-watson to search your models, then you first need to tell it which models it should include in it's indexes. To do this, simply call `watson.register()` for each of the models you want to index:
+If you want to use django-watson to search your models, then you first need to tell it which models to include in it's indexes. To do this, simply call `watson.register()` for each of the models you want to index:
 
 ```python
 import watson
@@ -37,7 +37,7 @@ For more information about registering models with django-watson, please visit t
 Searching for models
 --------------------
 
-You can search for any registered models using the `watson.search` method:
+You can search for any registered models using the `watson.search()` method:
 
 ```python
 search_results = watson.search("Your search text")
