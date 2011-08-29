@@ -56,5 +56,6 @@ More information
 
 *   [Registering models](https://github.com/etianen/django-watson/wiki/registering-models)
 *   [Searching models](https://github.com/etianen/django-watson/wiki/searching-models)
+*   [Admin integration](https://github.com/etianen/django-watson/wiki/admin-integration)
 *   [Database support](https://github.com/etianen/django-watson/wiki/database-support)
 *   [Sites using django-watson](https://github.com/etianen/django-watson/wiki/sites-using)
