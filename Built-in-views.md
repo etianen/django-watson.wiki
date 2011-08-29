@@ -24,4 +24,4 @@ The built-in search view will display a list of results taken from your site-wid
 *   **template_name:** The name of the template used to render the search results (default 'watson/search_results.html')
 *   **empty_query_redirect:** The page to redirect to if the user enters an empty search term (default None)
 *   **models:** The list of models to search from (default all)
-*   **exclude:** The list of models to exclude from search results (default none)
+*   **exclude:** The list of models to exclude from search results (default empty list)
