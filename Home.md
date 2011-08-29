@@ -3,11 +3,11 @@ Getting started with django-watson
 
 To install django-watson, follow these steps:
 
-#   Checkout the latest django-watson release and copy or symlink the `src/watson` directory into your `PYTHONPATH`.
-#   Add `'watson'` to your `INSTALLED_APPS` setting.
-#   Run the command `manage.py syncdb`.
-#   Run the command `manage.py installwatson`.
-#   Run the command `manage.py buildwatson`.
+1.  Checkout the latest django-watson release and copy or symlink the `src/watson` directory into your `PYTHONPATH`.
+2.  Add `'watson'` to your `INSTALLED_APPS` setting.
+3.  Run the command `manage.py syncdb`.
+4.  Run the command `manage.py installwatson`.
+5.  Run the command `manage.py buildwatson`.
 
 If you're using [south][] in your project, then it's even easier! Just follow steps 1 and 2, then run `manage.py migrate watson` to comlete your installation.
 
