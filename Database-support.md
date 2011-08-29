@@ -11,7 +11,7 @@ django-watson takes advantage of PostgreSQL's built-in full text indexes to prov
 
 **Speed:** Excellent
 
-**Ranking:** Supported (with extra weighting for model titles)
+**Ranking:** Supported
 
 
 MySQL
