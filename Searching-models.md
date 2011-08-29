@@ -42,14 +42,14 @@ Or in your templates:
 Displaying additional information in your search results
 ========================================================
 
-You can display additional information in your search results by accessing the referenced model in your search results:
+You can display additional information in your search results by accessing the referenced model:
 
 ```python
 for result in search_results:
     print result.object.thumbnail.url
 ```
 
-However, looking up the model for each row of your search results can result in a lot of extra database queries. If you want to speed up your search rendering, you can store additional fields in your search entries when you register them, and access them via the `meta` propery of the search result:
+However, looking up the model for each row of your search results can create a lot of extra database queries. If you want to speed up your search rendering, you can store additional fields in your search entries when you register them, and access them via the `meta` propery of the search result:
 
 ```python
 for result in search_results:
@@ -71,7 +71,7 @@ watson.search("Search terms", models=(YourModel,))
 watson.search("Search terms", exclude=(YourOtherModel,))
 ```
 
-You can even specify a subset of model instances to search by specifying a QuerySet instead of a model class:
+You can even specify a subset of model instances to search by specifying a QuerySet:
 
 ```python
 watson.search("Search terms", models=(YourModel.objects.filter(title="foo"),))
@@ -82,18 +82,18 @@ watson.search("Search terms", exclude=(YourOtherModel.objects.filter(title="bar"
 Searching for only one type of model
 ====================================
 
-Sometimes you only want to search one class of model, and would like to return a queryset of that model rather than a list of generic search results. To perform a full text search on just one class of model, using the `watson.filter` method:
+Sometimes you only want to search one class of model, and would like to return a queryset of that model rather than a list of generic search results. To perform a full text search on just one class of model, use the `watson.filter()` method:
 
 ```python
 for obj in watson.filter(YourModel, "Search term"):
-    print obj.title, obj.thumbnail  # These are actual instances of `YourModel`, rather than instances of `SearchEntry`.
+    print obj.title, obj.thumbnail  # These are actual instances of `YourModel`, rather than `SearchEntry`.
 ```
 
 
 Search results with ranking
 ===========================
 
-Both the `watson.search` and `watson.filter` methods will return results that are ranked by relevance. This is generally fantastic, as it provides the best search results for your users.
+Both the `watson.search()` and `watson.filter()` methods return results that are ranked by relevance. This is generally fantastic, as it provides the best search results for your users.
 
 However, if you're going to order the results by another field, or aren't interested in the ranking, then you can speed up the search by turning ranking off.
 

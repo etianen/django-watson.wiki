@@ -1,8 +1,7 @@
 Registering models with django-watson
 =====================================
 
-In order for your models to appear in django-watson's search results, you first have to register them. The simplest way to
-do this is:
+For your models to appear in django-watson search results, you first have to register them. The simplest way to do this is:
 
 ```python
 import watson
@@ -20,9 +19,9 @@ watson.register(YourModel, exclude=("field1", "field2",))
 Only displaying 'live' search results
 -------------------------------------
 
-It's quite common to have some model instances in your database that shouldn't appear in search results, yet still exist in your database. For example, a blog post that is scheduled to be published next week.
+It's quite common to have some model instances in your database that shouldn't appear in search results, yet still exist in your database. For example, a blog post might be scheduled to be published next week, so shouldn't appear right now.
 
-You can specify a subset of model instances to appear in search results by registering a filtered queryset of models instead of the model itself. For example:
+You can specify a subset of model instances to appear in search results by registering a filtered queryset of models:
 
 ```python
 watson.register(YourModel.objects.filter(is_published=True))
@@ -30,13 +29,13 @@ watson.register(YourModel.objects.filter(is_published=True))
 
 The above code will ensure that no models where `is_published == False` will appear in your search results.
 
-**Note:** This can slow down your search results a little, depending on the database, but it's probably not worth worrying about.
+**Note:** This can slow down your searches a little, depending on the database, but it's probably not worth worrying about.
 
 
 Including additional fields in the search results
 -------------------------------------------------
 
-To allow you to provide nicer search results for your users, it's sometimes a good idea to include additional information in the results. You can specify additional fields to be stored in django-watson using the `store` parameter:
+It's sometimes a good idea to include additional information in the results. You can specify additional fields to be stored in django-watson using the `store` parameter:
 
 ```python
 watson.register(YourModel, store=("publication_date", "thumbnail"))
@@ -47,7 +46,7 @@ You can then access these additional fields in your search results as follows:
 ```python
 for result in watson.search("Search terms"):
     print result.meta["publication_date"]
-    print result["thumbnail"]
+    print result.meta["thumbnail"]
 ```
 
 It's also possible to specify model methods in the list of stored fields. These will be executed and the results stored whenever a registered model is created or updated.
@@ -94,6 +93,7 @@ class YourSearchAdaptor(watson.SearchAdaptor):
         
         The default implementation returns all the registered fields in your model joined together.
         """
+        return obj.content
         
 watson.register(YourModel, YourSearchAdaptor)
 ```
