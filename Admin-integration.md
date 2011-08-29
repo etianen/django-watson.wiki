@@ -1,7 +1,7 @@
 Integration with Django's built in admin interface
 ==================================================
 
-django-watson can be used to turbo-charge your admin interface by bringing full text capabilities to your built-in search.
+django-watson can be used to turbo charge your admin interface by bringing full text capabilities to the built-in search.
 
 To add django-watson's powerful search to your admin site, simply register your models with a subclass of `watson.SearchAdmin`.
 
