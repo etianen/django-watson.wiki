@@ -20,6 +20,7 @@ You can then perform a search by including a form in your template as follows:
 
 The built-in search view will display a list of results taken from your site-wide set of registered models. You can customize the way it renders as follows:
 
+*   **context_object_name:** The name of the variable to contain the list of results (default 'search_results')
 *   **exclude:** The list of models to exclude from search results (default empty list)
 *   **empty_query_redirect:** The page to redirect to if the user enters an empty search term (default None)
 *   **extra_context:** A dictionary of values to add to the template context. By default, this is an empty dictionary. If a value in the dictionary is callable, the view will call it just before rendering the template.
