@@ -20,8 +20,9 @@ You can then perform a search by including a form in your template as follows:
 
 The built-in search view will display a list of results taken from your site-wide set of registered models. You can customize the way it renders as follows:
 
+*   **exclude:** The list of models to exclude from search results (default empty list)
+*   **empty_query_redirect:** The page to redirect to if the user enters an empty search term (default None)
+*   **extra_context:** A dictionary of values to add to the template context. By default, this is an empty dictionary. If a value in the dictionary is callable, the view will call it just before rendering the template.
+*   **models:** The list of models to search from (default all)
 *   **query_param:** The GET parameter to use for the search term (default 'q').
 *   **template_name:** The name of the template used to render the search results (default 'watson/search_results.html')
-*   **empty_query_redirect:** The page to redirect to if the user enters an empty search term (default None)
-*   **models:** The list of models to search from (default all)
-*   **exclude:** The list of models to exclude from search results (default empty list)
