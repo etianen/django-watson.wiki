@@ -25,5 +25,7 @@ The built-in search view will display a list of results taken from your site-wid
 *   **empty_query_redirect:** The page to redirect to if the user enters an empty search term (default None)
 *   **extra_context:** A dictionary of values to add to the template context. By default, this is an empty dictionary. If a value in the dictionary is callable, the view will call it just before rendering the template.
 *   **models:** The list of models to search from (default all)
+*   **paginate_by:** An integer specifying how many objects should be displayed per page (default None)
+*   **page:**  An integer specifying the page to display, or 'last'. If blank, then the GET parameter 'page' will be used (default None)
 *   **query_param:** The GET parameter to use for the search term (default 'q').
 *   **template_name:** The name of the template used to render the search results (default 'watson/search_results.html')
