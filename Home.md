@@ -7,7 +7,6 @@ To install django-watson, follow these steps:
 2.  Add `'watson'` to your `INSTALLED_APPS` setting.
 3.  Run the command `manage.py syncdb`.
 4.  Run the command `manage.py installwatson`.
-5.  Run the command `manage.py buildwatson`.
 
 If you're using [south][] in your project, then it's even easier! Just follow steps 1 and 2, then run `manage.py migrate watson` to comlete your installation.
 
