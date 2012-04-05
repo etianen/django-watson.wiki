@@ -13,6 +13,8 @@ django-watson takes advantage of PostgreSQL's built-in full text indexes to prov
 
 **Ranking:** Supported
 
+**Prefix matching**: Supported
+
 
 MySQL
 -----
@@ -23,6 +25,8 @@ django-watson uses MySQL's full text indexes on a MyISAM table to provide good s
 
 **Ranking:** Supported
 
+**Prefix matching**: Supported
+
 
 SQLite3, and the rest
 ---------------------
@@ -32,3 +36,5 @@ django-watson works with other database backends, but uses simple regular expres
 **Speed:** Poor
 
 **Ranking:** Not supported
+
+**Prefix matching**: Not supported
