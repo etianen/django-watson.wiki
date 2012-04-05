@@ -105,3 +105,26 @@ Manually updating the search indexes
 Whenever you add a new model to django-watson, or make a change to the way a model is registered, you need to re-run the `manage.py buildwatson` command. This will ensure that your search indexes are up to date.
 
 django-watson normally takes care of updating the search indexes automatically, so you only need to worry about running this command when you update your model registration code.
+
+
+Searching across related models
+-------------------------------
+
+In order to include related models when indexing a model, you'll need to add a few extra configuration steps to let django-watson know to include the related models in its indices.
+
+The simplest solution is to add `watson.middleware.SearchContextMiddleware` to your `MIDDLEWARE_CLASSES` setting. This should be ideally included after `django.middleware.transaction.TransactionMiddleware`, if you're also using that.
+
+Alternatively, you can use the `watson.update_index()` context manager to mark up sections of your code where you're updating models registered to follow a foreign key.
+
+```python
+# As a context manager.
+with watson.update_index():
+    my_model.save()
+    
+# As a decorator.
+@watson.update_index()
+def save_my_model(my_model):
+    my_model.save()
+``` 
+
+In general, you're probably best sticking to the middleware approach.
