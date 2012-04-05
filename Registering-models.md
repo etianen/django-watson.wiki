@@ -110,9 +110,9 @@ django-watson normally takes care of updating the search indexes automatically, 
 Searching across related models
 -------------------------------
 
-In order to include related models when indexing a model, you'll need to add a few extra configuration steps to let django-watson know to include the related models in its indices.
+In order to include related models when indexing a model, you'll need to add a few extra configuration steps to let django-watson know to defer it's update until all related models are updated too.
 
-The simplest solution is to add `watson.middleware.SearchContextMiddleware` to your `MIDDLEWARE_CLASSES` setting. This should be ideally included after `django.middleware.transaction.TransactionMiddleware`, if you're also using that.
+The simplest solution is to add `watson.middleware.SearchContextMiddleware` to your `MIDDLEWARE_CLASSES` setting. This should be ideally included after `django.middleware.transaction.TransactionMiddleware`.
 
 Alternatively, you can use the `watson.update_index()` context manager to mark up sections of your code where you're updating models registered to follow a foreign key.
 
