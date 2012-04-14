@@ -12,7 +12,7 @@ url(r"^search/", include("watson.urls", namespace="watson"))
 You can then perform a search by including a form in your template as follows:
 
 ```html
-<form action="{% url 'watson:search' %">
+<form action="{% url 'watson:search' %}">
     <input name="q" value="{{request.GET.q}}">
     <input type="submit" value="Go">
 </form>
