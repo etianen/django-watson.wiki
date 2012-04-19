@@ -57,10 +57,10 @@ Tweaking search weighting
 
 By default, django-watson will place extra weighting in search results on the `__unicode__` representation of the model, and treat all other indexed model fields as equal.
 
-You can control the weighting of fields in your model by registering a your model with a subclass of `SearchAdaptor`:
+You can control the weighting of fields in your model by registering a your model with a subclass of `SearchAdapter`:
 
 ```python
-class YourSearchAdaptor(watson.SearchAdaptor):
+class YourSearchAdapter(watson.SearchAdapter):
 
     def get_title(self, obj):
         """
@@ -95,7 +95,7 @@ class YourSearchAdaptor(watson.SearchAdaptor):
         """
         return obj.content
         
-watson.register(YourModel, YourSearchAdaptor)
+watson.register(YourModel, YourSearchAdapter)
 ```
 
 
