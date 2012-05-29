@@ -10,8 +10,9 @@ To install django-watson, follow these steps:
 
 If you're using [south][] in your project, then it's even easier! Just follow steps 1 and 2, then run `manage.py migrate watson` to comlete your installation.
 
-[south]: http://south.aeracode.org/
-    "South - intelligent schema and data migrations for Django projects"
+[south]: http://south.aeracode.org/ "South - intelligent schema and data migrations for Django projects"
+
+**Existing website data:** If you're integrating django-watson with an existing site, then you'll also want to run `./manage.py buildwatson` to index your existing data.
 
 
 Registering models with django-watson
