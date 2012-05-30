@@ -18,7 +18,7 @@ If you're using [south][] in your project, then it's even easier! Just follow st
 Registering models with django-watson
 -------------------------------------
 
-If you want to use django-watson to search your models, then you first need to tell it which models to include in it's indexes. To do this, simply call `watson.register()` for each of the models you want to index. A good place to do this is in your `models.py` file, since that will ensure that any django management commands will recognise the registration:
+If you want to use django-watson to search your models, then you first need to tell it which models to include in it's indexes. To do this, simply call `watson.register()` for each of the models you want to index. A good place to do this is in your `models.py` file, since that will ensure any django management commands will recognise the registration:
 
 ```python
 import watson
