@@ -4,10 +4,10 @@ django-watson comes with a template tag library called `watson`. You can include
 {% load watson %}
 ```
 
-This library contains the following template tags:
+This library contains the following template tags and filters:
 
 
-## {% search_results %}
+## Tag: search_results
 
 Renders a list of search results in a page. If the project is using Django 1.4 or above, the `object` of each search entry will be prefetched using `prefetch_related`. The results will be rendered using the `"watson/includes/search_results.html"` template.
 
@@ -23,7 +23,7 @@ Renders a list of search results in a page. If the project is using Django 1.4 o
 * **query** - The query string passed to the search view.
 
 
-## {% search_result_item %}
+## Tag: search_result_item
 
 Renders a single search result. The results will be rendered using a template whose name corresponds to the type of the object referenced by the search entry. The template will be chosen according the to following naming scheme:
 
