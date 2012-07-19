@@ -60,4 +60,3 @@ More information
 *   [Built-in views](https://github.com/etianen/django-watson/wiki/built-in-views)
 *   [Database support](https://github.com/etianen/django-watson/wiki/database-support)
 *   [Template tags](https://github.com/etianen/django-watson/wiki/template-tags)
-*   [Sites using django-watson](https://github.com/etianen/django-watson/wiki/sites-using)
