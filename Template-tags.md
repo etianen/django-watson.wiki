@@ -19,7 +19,7 @@ Renders a list of search results in a page. If the project is using Django 1.4 o
 
 ### Context variables
 
-* **search_results** - A `QuerySet` of `SearchEntry`.
+* **search_entry_list** - A `QuerySet` of `SearchEntry`.
 * **query** - The query string passed to the search view.
 
 
