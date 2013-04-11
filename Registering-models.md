@@ -16,6 +16,8 @@ watson.register(YourModel, fields=("field1", "field2",))
 watson.register(YourModel, exclude=("field1", "field2",))
 ```
 
+Please note that this approach does not take any custom managers into account. For that, read the next section.
+
 Only displaying 'live' search results
 -------------------------------------
 
@@ -28,6 +30,12 @@ watson.register(YourModel.objects.filter(is_published=True))
 ```
 
 The above code will ensure that no models where `is_published == False` will appear in your search results.
+
+If you defined any custom manager on `objects` that does the filtering, you need also need to explicitly register a queryset for django-watson to take the filtering into account:
+
+```python
+watson.register(YourModel.objects.all())
+```
 
 **Note:** This can slow down your searches a little, depending on the database, but it's probably not worth worrying about.
 
