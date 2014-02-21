@@ -135,4 +135,41 @@ def save_my_model(my_model):
     my_model.save()
 ``` 
 
-In general, you're probably best sticking to the middleware approach.
+
+Manually updating search indices
+--------------------------------
+
+There are a few cases where you need to manually update a model instance's search index.
+
+```python
+watson.default_search_engine.update_obj_index(obj)
+```
+
+For example, consider the following models:
+
+```python
+class Person(models.Model):
+    name = models.CharField(max_length=100)
+    def __unicode__(self):
+        return self.name
+
+class Pet(models.Model):
+    name = models.CharField(max_length=100)
+    owner = models.ForeignKey(Person)
+    def __unicode__(self):
+        return self.name   
+
+watson.register(Pet, fields=("name", "owner"))
+```
+
+When you save a `Pet` instance, it will index across the `owner` foreign key to include the `name` of the `Person` instance. However, if you save the `Person` instance independently, the search index for the corresponding `Pet` will not be updated.
+
+The solution is to set up a `post_save` signal handler, to automatically update the `Pet` search index when a `Person` is saved.
+
+```
+from django.db.models.signals import post_save
+def update_pet_index(instance, **kwargs):
+    for pet in instance.pet_set.all():
+        watson.default_search_engine.update_obj_index(pet)
+post_save.connect(update_pet_index, Person)
+```
