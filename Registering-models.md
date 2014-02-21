@@ -139,7 +139,7 @@ def save_my_model(my_model):
 Manually updating search indices
 --------------------------------
 
-There are a few cases where you need to manually update a model instance's search index.
+Sometimes you might need to manually update a model instance's search index. There is a simple API call to achieve this:
 
 ```python
 watson.default_search_engine.update_obj_index(obj)
@@ -166,7 +166,7 @@ When you save a `Pet` instance, it will index across the `owner` foreign key to 
 
 The solution is to set up a `post_save` signal handler, to automatically update the `Pet` search index when a `Person` is saved.
 
-```
+```python
 from django.db.models.signals import post_save
 def update_pet_index(instance, **kwargs):
     for pet in instance.pet_set.all():
