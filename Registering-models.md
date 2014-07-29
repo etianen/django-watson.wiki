@@ -178,7 +178,9 @@ post_save.connect(update_pet_index, Person)
 Manually disabling updates of search indices
 --------------------------------------------
 
-Sometimes, you might be updating a model in a way that won't impact the search indices (for example, just changing a non-indexed field). Ordinarily, the slight overhead introduced by django-watson's index update won't be a problem, but during bulk data loading it can be useful to disable unnecessary search index updates.
+Sometimes, you might be updating a model in a way that won't impact the search indices (for example, just changing a non-indexed field). Ordinarily, the slight overhead introduced by django-watson's index update won't matter, but during bulk data loading or performance-critical code it can be useful to disable unnecessary updates.
+
+**Important:** Only disable search index updates when the fields being changes are not indexed by django-watson. Disabling search index updates carelessly can result in stale results appearing in your searches.
 
 ``` python
 # As a context manager.
