@@ -185,10 +185,10 @@ Sometimes, you might be updating a model in a way that won't impact the search i
 ``` python
 # As a context manager.
 with watson.skip_index_update():
-    my_model.save(update_fields=("something_not_indexed",)
+    my_model.save(update_fields=("something_not_indexed",))
     
 # As a decorator.
 @watson.skip_index_update()
 def save_my_model(my_model):
-    my_model.save(update_fields=("something_not_indexed",)
+    my_model.save(update_fields=("something_not_indexed",))
 ```
