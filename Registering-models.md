@@ -173,3 +173,20 @@ def update_pet_index(instance, **kwargs):
         watson.default_search_engine.update_obj_index(pet)
 post_save.connect(update_pet_index, Person)
 ```
+
+
+Manually disabling updates of search indices
+--------------------------------------------
+
+Sometimes, you might be updating a model in a way that won't impact the search indices (for example, just changing a non-indexed field). Ordinarily, the slight overhead introduced by django-watson's index update won't be a problem, but during bulk data loading it can be useful to disable unnecessary search index updates.
+
+``` python
+# As a context manager.
+with watson.skip_index_update():
+    my_model.save(update_fields=("something_not_indexed",)
+    
+# As a decorator.
+@watson.skip_index_update()
+def save_my_model(my_model):
+    my_model.save(update_fields=("something_not_indexed",)
+```
