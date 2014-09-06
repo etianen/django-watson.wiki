@@ -18,13 +18,24 @@ If you're using [south][] in your project, then it's even easier! Just follow st
 Registering models with django-watson
 -------------------------------------
 
-If you want to use django-watson to search your models, then you first need to tell it which models to include in it's indexes. To do this, simply call `watson.register()` for each of the models you want to index. A good place to do this is in your `models.py` file, since that will ensure any django management commands will recognise the registration:
+If you want to use django-watson to search your models, then you first need to tell it which models to include in it's indexes. To do this, simply call `watson.register()` for each of the models you want to index. A good place to do this is in your application's AppConfig:
 
 ```python
+from django.apps import AppConfig
 import watson
 
+class YourAppConfig(AppConfig):
+    name = "your_app"
+    def ready(self):
+        YourModel = self.get_model("YourModel")
+        watson.register(YourModel)
+```
+
+**Note:** In Django 1.6 and earlier, you'll need to place your `register` calls in your models.py file:
+
+``` python
+import watson
 watson.register(YourModel)
-watson.register(YourOtherModel)
 ```
 
 Once you've registered your models with django-watson, run the command `manage.py buildwatson` to register any existing models in you database. From now on, any additions, creations or deletions you make will automatically applied, so this command only needs to be run whenever you add a new model to django-watson.
