@@ -38,7 +38,7 @@ import watson
 watson.register(YourModel)
 ```
 
-Once you've registered your models with django-watson, run the command `manage.py buildwatson` to register any existing models in you database. From now on, any additions, creations or deletions you make will automatically applied, so this command only needs to be run whenever you add a new model to django-watson.
+Once you've registered your models with django-watson, run the command `manage.py buildwatson` to register any existing models in your database. From now on, any additions, creations or deletions you make will automatically applied, so this command only needs to be run whenever you add a new model to django-watson.
 
 For more information about registering models with django-watson, please visit the [registering models wiki page].
 
