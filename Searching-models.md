@@ -89,6 +89,12 @@ for obj in watson.filter(YourModel, "Search term"):
     print obj.title, obj.thumbnail  # These are actual instances of `YourModel`, rather than `SearchEntry`.
 ```
 
+Alternatively, you can pass in a queryset to search though:
+
+```python
+your_queryset = YourModel.objects.filter(title="foo")
+your_new_queryset = watson.filter(your_queryset, "Search term")
+```
 
 Search results with ranking
 ===========================
