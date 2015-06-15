@@ -124,7 +124,7 @@ Manually updating the search indexes
 
 Whenever you add a new model to django-watson, or make a change to the way a model is registered, you need to re-run the `manage.py buildwatson` command. This will ensure that your search indexes are up to date.
 
-django-watson normally takes care of updating the search indexes automatically, so you only need to worry about running this command when you update your model registration code.
+django-watson normally takes care of updating the search indexes automatically, so you only need to worry about running this command when you update your model registration code or if you perform bulk creates, updates or deletes which is something that django-watson cannot support.
 
 
 Searching across related models
