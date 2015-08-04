@@ -29,3 +29,7 @@ The built-in search view will display a list of results taken from your site-wid
 *   **page:**  An integer specifying the page to display, or 'last'. If blank, then the GET parameter 'page' will be used (default None)
 *   **query_param:** The GET parameter to use for the search term (default 'q').
 *   **template_name:** The name of the template used to render the search results (default 'watson/search_results.html')
+
+For more information about passing arguments to view functions, see the [Django URL dispatch documentation](https://docs.djangoproject.com/en/1.8/topics/http/urls/#views-extra-options).
+
+For more information about using generic views, see the [Django generic views documentation](https://docs.djangoproject.com/en/1.8/ref/class-based-views/mixins-multiple-object/#django.views.generic.list.MultipleObjectMixin).
