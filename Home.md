@@ -31,7 +31,7 @@ class YourAppConfig(AppConfig):
         watson.register(YourModel)
 ```
 
-To learn more about configuring applications, please check the [Django documentation].(https://docs.djangoproject.com/en/1.8/ref/applications/#configuring-applications)
+To learn more about configuring applications, please check the [Django documentation](https://docs.djangoproject.com/en/1.8/ref/applications/#configuring-applications).
 
 **Note:** In Django 1.6 and earlier, you'll need to place your `register` calls in your models.py file:
 
