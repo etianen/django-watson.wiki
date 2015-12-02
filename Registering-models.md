@@ -5,7 +5,7 @@ For your models to appear in django-watson search results, you first have to reg
 
 ```python
 from django.apps import AppConfig
-import watson
+from watson import search as watson
 
 class YourAppConfig(AppConfig):
     name = "your_app"
@@ -17,7 +17,7 @@ class YourAppConfig(AppConfig):
 **Note:** In Django 1.6 and earlier, you'll need to place your `register` calls in your models.py file:
 
 ``` python
-import watson
+from watson import search as watson
 watson.register(YourModel)
 ```
 
@@ -85,36 +85,36 @@ class YourSearchAdapter(watson.SearchAdapter):
     def get_title(self, obj):
         """
         Returns the title of this search result. This is given high priority in search result ranking.
-        
+
         You can access the title of the search result as `result.title` in your search results.
-        
+
         The default implementation returns `unicode(obj)`.
         """
         return obj.title
-        
+
     def get_description(self, obj):
         """
         Returns the description of this search result. This is given medium priority in search result ranking.
-        
+
         You can access the description of the search result as `result.description` in your search results. Since
         this should contains a short description of the search result, it's excellent for providing a summary
         in your search results.
-        
+
         The default implementation returns `u""`.
         """
         return obj.description
-        
+
     def get_content(self, obj):
         """
         Returns the content of this search result. This is given low priority in search result ranking.
-        
+
         You can access the content of the search result as `result.content` in your search results, although
         this field generally contains a big mess of search data so is less suitable for frontend display.
-        
+
         The default implementation returns all the registered fields in your model joined together.
         """
         return obj.content
-        
+
 watson.register(YourModel, YourSearchAdapter)
 ```
 
@@ -140,12 +140,12 @@ Alternatively, you can use the `watson.update_index()` context manager to mark u
 # As a context manager.
 with watson.update_index():
     my_model.save()
-    
+
 # As a decorator.
 @watson.update_index()
 def save_my_model(my_model):
     my_model.save()
-``` 
+```
 
 
 Manually updating search indices
@@ -169,7 +169,7 @@ class Pet(models.Model):
     name = models.CharField(max_length=100)
     owner = models.ForeignKey(Person)
     def __unicode__(self):
-        return self.name   
+        return self.name
 
 watson.register(Pet, fields=("name", "owner"))
 ```
@@ -198,7 +198,7 @@ Sometimes, you might be updating a model in a way that won't impact the search i
 # As a context manager.
 with watson.skip_index_update():
     my_model.save(update_fields=("something_not_indexed",))
-    
+
 # As a decorator.
 @watson.skip_index_update()
 def save_my_model(my_model):

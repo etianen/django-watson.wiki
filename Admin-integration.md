@@ -3,23 +3,23 @@ Integration with Django's built in admin interface
 
 django-watson can be used to turbo charge your admin interface by bringing full text capabilities to the built-in search.
 
-To add django-watson's powerful search to your admin site, simply register your models with a subclass of `watson.SearchAdmin`.
+To add django-watson's powerful search to your admin site, simply register your models with a subclass of `SearchAdmin`.
 
 ```python
-import watson
+from watson.admin import SearchAdmin
 
-class YourModelAdmin(watson.SearchAdmin):
+class YourModelAdmin(SearchAdmin):
 
     search_fields = ("title", "description",)  # A tuple of model fields to index.
-     
+
 admin.site.register(YourModel, YourModelAdmin)
 ```
 
-You can also use `watson.SearchAdmin` as a mixin with other specialized admin classes:
+You can also use `SearchAdmin` as a mixin with other specialized admin classes:
 
 ```python
-class YourModelAdmin(YourBaseModelAdmin, watson.SearchAdmin):
-    
+class YourModelAdmin(YourBaseModelAdmin, SearchAdmin):
+
     search_fields = ("title", "description",)
 ```
 

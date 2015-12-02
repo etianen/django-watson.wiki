@@ -22,7 +22,7 @@ If you want to use django-watson to search your models, then you first need to t
 
 ```python
 from django.apps import AppConfig
-import watson
+from watson import search as watson
 
 class YourAppConfig(AppConfig):
     name = "your_app"
@@ -36,7 +36,7 @@ To learn more about configuring applications, please check the [Django documenta
 **Note:** In Django 1.6 and earlier, you'll need to place your `register` calls in your models.py file:
 
 ``` python
-import watson
+from watson import search as watson
 watson.register(YourModel)
 ```
 
