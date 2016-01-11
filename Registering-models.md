@@ -5,7 +5,7 @@ For your models to appear in django-watson search results, you first have to reg
 
 ```python
 from django.apps import AppConfig
-import watson
+from watson import search as watson
 
 class YourAppConfig(AppConfig):
     name = "your_app"
