@@ -13,14 +13,6 @@ class YourAppConfig(AppConfig):
         YourModel = self.get_model("YourModel")
         watson.register(YourModel)
 ```
-**Note:** In Django 1.9 use `from watson import search as watson` for search and register methods (as per Changelog).
-
-**Note:** In Django 1.6 and earlier, you'll need to place your `register` calls in your models.py file:
-
-``` python
-from watson import search as watson
-watson.register(YourModel)
-```
 
 This will tell django-watson to index all `CharField`s and `TextField`s in your model. You can also provide `fields` and `exclude` parameters to control exactly which fields are indexed.
 
