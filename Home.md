@@ -5,10 +5,11 @@ To install django-watson, follow these steps:
 
 1.  Checkout the latest django-watson release and copy or symlink the `src/watson` directory into your `PYTHONPATH`.
 2.  Add `'watson'` to your `INSTALLED_APPS` setting.
-3.  Run the command `manage.py syncdb`.
-4.  Run the command `manage.py installwatson`.
+3. * If you're using [south][] in your project, just follow steps 1 and 2, then run `manage.py migrate watson` to complete your installation. If not, proceed to steps 3 and 4.
+4.  Run the command `manage.py syncdb`.
+5.  Run the command `manage.py installwatson`.
 
-If you're using [south][] in your project, then it's even easier! Just follow steps 1 and 2, then run `manage.py migrate watson` to complete your installation.
+
 
 [south]: http://south.aeracode.org/ "South - intelligent schema and data migrations for Django projects"
 
@@ -18,7 +19,9 @@ If you're using [south][] in your project, then it's even easier! Just follow st
 Registering models with django-watson
 -------------------------------------
 
-If you want to use django-watson to search your models, then you first need to tell it which models to include in it's indexes. To do this, simply call `watson.register()` for each of the models you want to index. A good place to do this is in your application's AppConfig:
+If you want to use django-watson to search your models, you first need to tell it which models to include in it's indexes. To do this, simply call `watson.register()` for each of the models you want to index. A good place to do this is in your application's AppConfig:
+
+### In your_app/apps.py
 
 ```python
 from django.apps import AppConfig
@@ -30,6 +33,12 @@ class YourAppConfig(AppConfig):
         YourModel = self.get_model("YourModel")
         watson.register(YourModel)
 ```
+### In your_app/__init__.py
+```python
+default_app_config = 'your_app.apps.YourAppConfig'
+```
+
+
 
 To learn more about configuring applications, please check the [Django documentation](https://docs.djangoproject.com/en/1.8/ref/applications/#configuring-applications).
 
@@ -56,8 +65,17 @@ You can search for any registered models using the `watson.search()` method:
 search_results = watson.search("Your search text")
 
 for result in search_results:
-    print result.title, result.url
+    print result.title, result.url, result.meta.some_field
 ```
+`result` is a watson object. You will not be able to access your object's attribute through it. In case you want to do so:
+
+```python
+search_results = watson.filter(Your_model, "Your search text")
+
+for result in search_results:
+    print result.your_model_attribute_1, result.your_model_attribute_2
+```
+* Have in mind that this will limit the result/search to one model only. You will have to use watson's object if you want to include several models. Read the documentation bellow for more information.
 
 For more information about searching for models with django-watson, please visit the [searching models wiki page].
 
