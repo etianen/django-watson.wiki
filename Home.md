@@ -21,7 +21,7 @@ Registering models with django-watson
 
 If you want to use django-watson to search your models, you first need to tell it which models to include in it's indexes. To do this, simply call `watson.register()` for each of the models you want to index. A good place to do this is in your application's AppConfig:
 
-### In your_app/apps.py
+### In `your_app/apps.py`
 
 ```python
 from django.apps import AppConfig
@@ -33,7 +33,7 @@ class YourAppConfig(AppConfig):
         YourModel = self.get_model("YourModel")
         watson.register(YourModel)
 ```
-### In your_app/__init__.py
+### In `your_app/__init__.py`
 ```python
 default_app_config = 'your_app.apps.YourAppConfig'
 ```
