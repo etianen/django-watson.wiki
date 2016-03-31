@@ -62,6 +62,8 @@ Searching for models
 You can search for any registered models using the `watson.search()` method:
 
 ```python
+from watson import search as watson
+
 search_results = watson.search("Your search text")
 
 for result in search_results:
