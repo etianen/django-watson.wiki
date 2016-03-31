@@ -72,6 +72,8 @@ for result in search_results:
 `result` is a watson object. You will not be able to access your object's attribute through it. In case you want to do so:
 
 ```python
+from watson import search as watson
+
 search_results = watson.filter(Your_model, "Your search text")
 
 for result in search_results:
