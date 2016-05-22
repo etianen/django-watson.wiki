@@ -33,6 +33,8 @@ class YourAppConfig(AppConfig):
         YourModel = self.get_model("YourModel")
         watson.register(YourModel)
 ```
+If file doesn't exist, create it.
+
 ### In `your_app/__init__.py`
 ```python
 default_app_config = 'your_app.apps.YourAppConfig'
