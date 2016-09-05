@@ -3,7 +3,7 @@ Getting started with django-watson
 
 To install django-watson, follow these steps:
 
-1.  Install django-watson using pip `pip install django-watson`.
+1.  Install django-watson using pip: `pip install django-watson`.
 2.  Add `'watson'` to your `INSTALLED_APPS` setting.
 3.  Run the command `manage.py syncdb`.
 4.  Run the command `manage.py installwatson`.
