@@ -14,7 +14,7 @@ class YourAppConfig(AppConfig):
         watson.register(YourModel)
 ```
 
-This will tell django-watson to index all `CharField`s and `TextField`s in your model. You can also provide `fields` and `exclude` parameters to control exactly which fields are indexed.
+This will tell django-watson to index all `CharField`s and `TextField`s if they can't be null (without null=True) in your model. You can also provide `fields` and `exclude` parameters to control exactly which fields are indexed.
 
 ```python
 watson.register(YourModel, fields=("field1", "field2",))
