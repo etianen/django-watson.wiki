@@ -97,4 +97,5 @@ More information
 *   [Admin integration](https://github.com/etianen/django-watson/wiki/admin-integration)
 *   [Built-in views](https://github.com/etianen/django-watson/wiki/built-in-views)
 *   [Database support](https://github.com/etianen/django-watson/wiki/database-support)
+*   [Language support](https://github.com/etianen/django-watson/wiki/language-support)
 *   [Template tags](https://github.com/etianen/django-watson/wiki/template-tags)
