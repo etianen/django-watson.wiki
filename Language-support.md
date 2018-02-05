@@ -10,18 +10,18 @@ WATSON_POSTGRES_SEARCH_CONFIG = "pg_catalog.english"
 
 You can view a list of supported languages by typing `\dF` into your `psql` shell. Common languages include:
 
-* `pg.catalog.danish`
-* `pg.catalog.dutch`
-* `pg.catalog.english`
-* `pg.catalog.finnish`
-* `pg.catalog.french`
-* `pg.catalog.german`
-* `pg.catalog.hungarian`
-* `pg.catalog.italian`
-* `pg.catalog.norwegian`
-* `pg.catalog.portuguese`
-* `pg.catalog.romanian`
-* `pg.catalog.russian`
-* `pg.catalog.spanish`
-* `pg.catalog.swedish`
-* `pg.catalog.turkish`
+* `pg_catalog.danish`
+* `pg_catalog.dutch`
+* `pg_catalog.english`
+* `pg_catalog.finnish`
+* `pg_catalog.french`
+* `pg_catalog.german`
+* `pg_catalog.hungarian`
+* `pg_catalog.italian`
+* `pg_catalog.norwegian`
+* `pg_catalog.portuguese`
+* `pg_catalog.romanian`
+* `pg_catalog.russian`
+* `pg_catalog.spanish`
+* `pg_catalog.swedish`
+* `pg_catalog.turkish`
