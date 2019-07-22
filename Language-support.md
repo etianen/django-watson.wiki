@@ -25,3 +25,11 @@ You can view a list of supported languages by typing `\dF` into your `psql` shel
 * `pg_catalog.spanish`
 * `pg_catalog.swedish`
 * `pg_catalog.turkish`
+
+**Important:** If you change the value of `WATSON_POSTGRES_SEARCH_CONFIG` in an existing project, you will need to recreate the `django-watson` search indices using:
+
+``` bash
+./manage.py migrate watson zero
+./manage.py migrate watson
+./manage.py buildwatson
+```
