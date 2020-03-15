@@ -9,6 +9,7 @@ To install django-watson, follow these steps:
     1. Django >=1.7: Run the command `manage.py migrate`.
     2. Django <1.7: Run the command `manage.py syncdb`.
 4.  Run the command `manage.py installwatson`.
+5.  (Optional) Add `watson.middleware.SearchContextMiddleware` to your middlewares for more effecient search index updates.
 
 
 
