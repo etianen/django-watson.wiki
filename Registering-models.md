@@ -125,7 +125,7 @@ Searching across related models
 
 In order to include related models when indexing a model, you'll need to add a few extra configuration steps to let django-watson know to defer it's update until all related models are updated too.
 
-The simplest solution is to add `watson.middleware.SearchContextMiddleware` to your `MIDDLEWARE_CLASSES` setting. This should be ideally included after `django.middleware.transaction.TransactionMiddleware`.
+The simplest solution is to add `watson.middleware.SearchContextMiddleware` to your `MIDDLEWARE_CLASSES` setting. Consider also setting [`"ATOMIC_REQUESTS": True`](https://docs.djangoproject.com/en/4.1/ref/settings/#std-setting-DATABASE-ATOMIC_REQUESTS) in your django settings file to update search indexes in the same transaction as model changes.
 
 Alternatively, you can use the `watson.update_index()` context manager to mark up sections of your code where you're updating models registered to follow a foreign key.
 
