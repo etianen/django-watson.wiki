@@ -58,8 +58,8 @@ You can then access these additional fields in your search results as follows:
 
 ```python
 for result in watson.search("Search terms"):
-    print result.meta["publication_date"]
-    print result.meta["thumbnail"]
+    print(result.meta["publication_date"])
+    print(result.meta["thumbnail"])
 ```
 
 It's also possible to specify model methods in the list of stored fields. These will be executed and the results stored whenever a registered model is created or updated.
@@ -68,7 +68,7 @@ It's also possible to specify model methods in the list of stored fields. These 
 Tweaking search weighting
 -------------------------
 
-By default, django-watson will place extra weighting in search results on the `__unicode__` representation of the model, and treat all other indexed model fields as equal.
+By default, django-watson will place extra weighting in search results on the `__str__` representation of the model, and treat all other indexed model fields as equal.
 
 You can control the weighting of fields in your model by registering a your model with a subclass of `SearchAdapter`:
 
@@ -81,7 +81,7 @@ class YourSearchAdapter(watson.SearchAdapter):
 
         You can access the title of the search result as `result.title` in your search results.
 
-        The default implementation returns `unicode(obj)`.
+        The default implementation returns `str(obj)`.
         """
         return obj.title
 
@@ -123,9 +123,9 @@ django-watson normally takes care of updating the search indexes automatically, 
 Searching across related models
 -------------------------------
 
-In order to include related models when indexing a model, you'll need to add a few extra configuration steps to let django-watson know to defer it's update until all related models are updated too.
+In order to include related models when indexing a model, you'll need to add a few extra configuration steps to let django-watson know to defer its update until all related models are updated too.
 
-The simplest solution is to add `watson.middleware.SearchContextMiddleware` to your `MIDDLEWARE_CLASSES` setting. Consider also setting [`"ATOMIC_REQUESTS": True`](https://docs.djangoproject.com/en/4.1/ref/settings/#std-setting-DATABASE-ATOMIC_REQUESTS) in your django settings file to update search indexes in the same transaction as model changes.
+The simplest solution is to add `watson.middleware.SearchContextMiddleware` to your `MIDDLEWARE` setting. Consider also setting [`"ATOMIC_REQUESTS": True`](https://docs.djangoproject.com/en/4.1/ref/settings/#std-setting-DATABASE-ATOMIC_REQUESTS) in your Django settings file to update search indexes in the same transaction as model changes.
 
 Alternatively, you can use the `watson.update_index()` context manager to mark up sections of your code where you're updating models registered to follow a foreign key.
 
